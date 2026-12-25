@@ -1,0 +1,968 @@
+{
+  "agent-plan": {
+    "api": "anthropic-messages",
+    "baseURL": "https://ark.cn-beijing.volces.com/api/plan",
+    "defaultContextWindow": 1048576,
+    "defaultMaxTokens": 128000,
+    "compat": {
+      "allowEmptySignature": true,
+      "forceAdaptiveThinking": true
+    },
+    "models": [
+      {
+        "id": "ark-code-latest",
+        "name": "Auto（智能调度）",
+        "defaultReasoning": null,
+        "messagesThinkingMode": "server-default",
+        "canDisableThinking": null,
+        "capabilityStatus": "dynamic",
+        "capabilityNote": "上游清单把该条目记为 auto，但 auto 不能直接作为模型名调用（服务端返回 UnsupportedModel）；官方要求改用 ark-code-latest，由控制台选择目标模型（含 Auto 模式）。能力随所选目标模型变化，容量为保守配置。",
+        "maxTokens": 32000,
+        "input": [
+          "text"
+        ],
+        "reasoningEfforts": false,
+        "compat": {
+          "forceAdaptiveThinking": false
+        },
+        "aliases": [
+          "auto"
+        ],
+        "contextWindow": 256000,
+        "capabilityUnverified": true,
+        "positioning": "控制台智能调度：按「效果 + 速度」双维度自动匹配最优算力与模型，优先体验最新能力。"
+      },
+      {
+        "id": "doubao-seed-evolving",
+        "name": "豆包 Seed Evolving",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "contextWindow": 1048576,
+        "maxTokens": 262144,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "aliases": [
+          "doubao-seed-evolving-latest-version"
+        ],
+        "positioning": "持续周级升级的 Coding/Agent 模型，1M 上下文，擅长任务编排、长程规划与工具调用。"
+      },
+      {
+        "id": "doubao-seed-2-1-pro-260915",
+        "name": "豆包 Seed 2.1 Pro",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "contextWindow": 1048576,
+        "maxTokens": 262144,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "aliases": [
+          "doubao-seed-2-1-pro",
+          "doubao-seed-2.1-pro"
+        ],
+        "positioning": "字节新一代旗舰，Coding 工程交付与多模态理解全面升级，适合复杂推理与长链路任务。"
+      },
+      {
+        "id": "doubao-seed-2-1-lite-260915",
+        "name": "豆包 Seed 2.1 Lite",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "contextWindow": 1048576,
+        "maxTokens": 262144,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "aliases": [
+          "doubao-seed-2-1-lite",
+          "doubao-seed-2.1-lite"
+        ],
+        "positioning": "轻量高效的 2.1 标准款，兼顾效果与速度，适合日常编码与常规开发任务。"
+      },
+      {
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "id": "doubao-seed-2-0-mini-260428",
+        "name": "豆包 Seed 2.0 Mini",
+        "defaultReasoning": "medium",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "aliases": [
+          "doubao-seed-2-0-mini",
+          "doubao-seed-2.0-mini"
+        ],
+        "contextWindow": 262144,
+        "maxTokens": 131072,
+        "input": [
+          "text",
+          "image"
+        ],
+        "positioning": "极速响应的小参数款，适合简单编码任务、代码补全与高频调用。"
+      },
+      {
+        "id": "minimax-m4",
+        "name": "MiniMax M4",
+        "defaultReasoning": null,
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": false,
+        "capabilityStatus": "partial",
+        "capabilityNote": "容量与输入模态取所选账号 Agent Plan 清单注册值（2026-12-09）；官方 Plan 目录 0.8.5、Pi 文档与火山深度思考表尚未单列。思考按 MiniMax 官方目录：forced_on 常驻思考，low/medium/high/xhigh/max 五档，default_effort 为 default（继承服务端）；不提供关闭。thinking.type 沿用项目 enabled 约定，Ark 侧未单独核验。",
+        "contextWindow": 1048576,
+        "maxTokens": 262144,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "aliases": [
+          "minimax-m4-261201"
+        ],
+        "idPrefixes": [
+          "minimax-m4"
+        ],
+        "positioning": "MiniMax 2.74T 总参数原生多模态开源旗舰，1M 上下文，长程编码能力全面进阶。"
+      },
+      {
+        "reasoningEfforts": {
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "id": "kimi-k3-1-pro-261024",
+        "name": "Kimi K3.1 Pro",
+        "defaultReasoning": "max",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": false,
+        "capabilityStatus": "documented",
+        "aliases": [
+          "kimi-k3.1-pro",
+          "kimi-k3-1-pro-261001"
+        ],
+        "contextWindow": 1048576,
+        "maxTokens": 131072,
+        "input": [
+          "text",
+          "image"
+        ],
+        "positioning": "月之暗面 3T 级开源旗舰，1M 上下文与三档思考，适合代码、3D 创作与长程 Agent。",
+        "maxTokensCeiling": 1048576
+      },
+      {
+        "id": "kimi-k2-8-preview",
+        "name": "Kimi K2.8 Preview",
+        "defaultReasoning": null,
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": null,
+        "capabilityStatus": "partial",
+        "capabilityNote": "已确认三档思考；套餐默认档位与关闭控制未单独声明。",
+        "contextWindow": 1048576,
+        "maxTokens": 131072,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "aliases": [
+          "kimi-k2.8-preview",
+          "kimi-k2-8-260901"
+        ],
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "positioning": "接近 K3 综合性能、思考效率更高，适合代码补全与常规开发任务。",
+        "maxTokensCeiling": 1048576
+      },
+      {
+        "id": "deepseek-v4-1-flash-261017",
+        "name": "DeepSeek V4.1 Flash",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "adaptive",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "contextWindow": 1048576,
+        "maxTokens": 393216,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "aliases": [
+          "deepseek-v4-1-flash",
+          "deepseek-v4.1-flash"
+        ],
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "positioning": "DeepSeek 新架构轻量旗舰，552B MoE，原生视觉与自适应思考，适合高性价比编程。",
+        "maxReasoningTokenLength": 131072
+      },
+      {
+        "id": "deepseek-v4-1-flash-economy-261017",
+        "name": "DeepSeek V4.1 Flash Economy",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "adaptive",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "contextWindow": 1048576,
+        "maxTokens": 393216,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "aliases": [
+          "deepseek-v4-1-flash-economy",
+          "deepseek-v4.1-flash-economy"
+        ],
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "positioning": "与 V4.1 Flash 同权重、价格更低、速度略慢，适合注重成本且不急用的场景。",
+        "maxReasoningTokenLength": 131072
+      },
+      {
+        "id": "glm-5-3-flash-260828",
+        "name": "GLM 5.3 Flash",
+        "defaultReasoning": "max",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": false,
+        "capabilityStatus": "documented",
+        "contextWindow": 1048576,
+        "maxTokens": 131072,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "aliases": [
+          "glm-5-3-flash",
+          "glm-5.3-flash",
+          "glm-5-3-flash-260901"
+        ],
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "positioning": "智谱首个原生多模态模型，以极致低成本实现超越 GLM-5.2 的智能，支持图片输入。"
+      },
+      {
+        "id": "glm-5.3",
+        "name": "GLM 5.3",
+        "defaultReasoning": null,
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": false,
+        "capabilityStatus": "partial",
+        "capabilityNote": "三档与常驻思考已确认；原厂默认 max，火山套餐未单列默认档位。",
+        "maxTokens": 131072,
+        "input": [
+          "text"
+        ],
+        "reasoningEfforts": {
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "aliases": [
+          "glm-5-3-260801",
+          "glm-latest"
+        ],
+        "contextWindow": 1048576,
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "positioning": "智谱最新旗舰，复杂软件工程与 Agent 能力突出，1M 上下文，可生产级代码交付。"
+      },
+      {
+        "id": "glm-5-4-261123",
+        "name": "GLM 5.4",
+        "defaultReasoning": null,
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": false,
+        "capabilityStatus": "partial",
+        "capabilityNote": "上下文、输出与多模态取所选账号 Plan 清单的注册值；三档按智谱 GLM-5.2 及以上 reasoning_effort 声明与 GLM 5.3 系列档位推导，GLM-5.4 专页与火山深度思考表未单列；未获关闭入口声明，不提供关闭。",
+        "maxTokens": 131072,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "aliases": [
+          "glm-5.4",
+          "glm-5-4-261101"
+        ],
+        "contextWindow": 1048576,
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "positioning": "智谱首款 Loop Transformer 旗舰，新增视觉理解与更强的泛 Coding 能力，1M 上下文。"
+      },
+      {
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "id": "deepseek-v4-pro-ga-260813",
+        "name": "DeepSeek V4 Pro",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "aliases": [
+          "deepseek-v4-pro",
+          "deepseek-v4-pro-ga-260801"
+        ],
+        "contextWindow": 1048576,
+        "maxTokens": 393216,
+        "input": [
+          "text"
+        ],
+        "positioning": "DeepSeek 旗舰推理款，Agent 能力大幅增强，适合复杂多步工具调用与生产环境。",
+        "maxReasoningTokenLength": 131072
+      },
+      {
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "id": "deepseek-v4-flash-ga-260731",
+        "name": "DeepSeek V4 Flash",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "aliases": [
+          "deepseek-v4-flash",
+          "deepseek-v4-flash-260801"
+        ],
+        "contextWindow": 1048576,
+        "maxTokens": 393216,
+        "input": [
+          "text"
+        ],
+        "positioning": "更快捷经济的 DeepSeek 通用款，适合常规推理与高频调用。",
+        "maxReasoningTokenLength": 131072
+      },
+      {
+        "reasoningEfforts": false,
+        "compat": {
+          "forceAdaptiveThinking": false
+        },
+        "id": "kimi-k2.7-code",
+        "name": "Kimi K2.7 Code",
+        "defaultReasoning": null,
+        "messagesThinkingMode": "server-default",
+        "canDisableThinking": null,
+        "capabilityStatus": "partial",
+        "capabilityNote": "该套餐的思考能力与控制尚未单独确认；保持服务端默认。官方套餐概览标注该模型即将下线。",
+        "aliases": [
+          "kimi-k2-7-code-260601"
+        ],
+        "contextWindow": 262144,
+        "maxTokens": 32768,
+        "input": [
+          "text",
+          "image"
+        ],
+        "positioning": "轻量编程专用款，256K/32K 容量，即将下线，适合存量任务过渡。"
+      }
+    ],
+    "prefixModels": [
+      {
+        "id": "deepseek-v4.1-flash-1214",
+        "name": "DeepSeek V4.1 Flash 1214",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "adaptive",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "contextWindow": 1048576,
+        "maxTokens": 393216,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "aliases": [
+          "deepseek-v4-1-flash-261214"
+        ],
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "positioning": "1214 版，强化长程 Agent 任务。",
+        "maxReasoningTokenLength": 131072
+      }
+    ]
+  },
+  "coding-plan": {
+    "api": "anthropic-messages",
+    "baseURL": "https://ark.cn-beijing.volces.com/api/coding",
+    "defaultContextWindow": 1048576,
+    "defaultMaxTokens": 128000,
+    "compat": {
+      "allowEmptySignature": true,
+      "forceAdaptiveThinking": true
+    },
+    "models": [
+      {
+        "id": "ark-code-latest",
+        "name": "Auto（智能调度）",
+        "defaultReasoning": null,
+        "messagesThinkingMode": "server-default",
+        "canDisableThinking": null,
+        "capabilityStatus": "dynamic",
+        "capabilityNote": "上游清单把该条目记为 auto，但 auto 不能直接作为模型名调用（服务端返回 UnsupportedModel）；官方要求改用 ark-code-latest，由控制台选择目标模型（含 Auto 模式）。能力随所选目标模型变化，容量为保守配置。",
+        "maxTokens": 32000,
+        "input": [
+          "text"
+        ],
+        "reasoningEfforts": false,
+        "compat": {
+          "forceAdaptiveThinking": false
+        },
+        "aliases": [
+          "auto"
+        ],
+        "contextWindow": 256000,
+        "capabilityUnverified": true,
+        "positioning": "控制台智能调度：按「效果 + 速度」双维度自动匹配最优算力与模型，优先体验最新能力。"
+      },
+      {
+        "id": "doubao-seed-evolving",
+        "name": "豆包 Seed Evolving",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "contextWindow": 1048576,
+        "maxTokens": 262144,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "aliases": [
+          "doubao-seed-evolving-latest-version"
+        ],
+        "positioning": "持续周级升级的 Coding/Agent 模型，1M 上下文，擅长任务编排、长程规划与工具调用。"
+      },
+      {
+        "id": "doubao-seed-2-1-pro",
+        "name": "豆包 Seed 2.1 Pro",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "contextWindow": 1048576,
+        "maxTokens": 262144,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "aliases": [
+          "doubao-seed-2-1-pro-260915",
+          "doubao-seed-2.1-pro"
+        ],
+        "positioning": "字节新一代旗舰，Coding 工程交付与多模态理解全面升级，适合复杂推理与长链路任务。"
+      },
+      {
+        "id": "doubao-seed-2-1-lite",
+        "name": "豆包 Seed 2.1 Lite",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "contextWindow": 1048576,
+        "maxTokens": 262144,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "aliases": [
+          "doubao-seed-2-1-lite-260915",
+          "doubao-seed-2.1-lite"
+        ],
+        "positioning": "轻量高效的 2.1 标准款，兼顾效果与速度，适合日常编码与常规开发任务。"
+      },
+      {
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "medium": "medium",
+          "high": "high"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "id": "doubao-seed-2-0-mini",
+        "name": "豆包 Seed 2.0 Mini",
+        "defaultReasoning": "medium",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "aliases": [
+          "doubao-seed-2-0-mini-260428",
+          "doubao-seed-2.0-mini"
+        ],
+        "contextWindow": 262144,
+        "maxTokens": 131072,
+        "input": [
+          "text",
+          "image"
+        ],
+        "positioning": "极速响应的小参数款，适合简单编码任务、代码补全与高频调用。"
+      },
+      {
+        "reasoningEfforts": {
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "id": "kimi-k3.1-pro",
+        "name": "Kimi K3.1 Pro",
+        "defaultReasoning": "max",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": false,
+        "capabilityStatus": "documented",
+        "aliases": [
+          "kimi-k3-1-pro-261024",
+          "kimi-k3-1-pro-261001"
+        ],
+        "contextWindow": 1048576,
+        "maxTokens": 131072,
+        "input": [
+          "text",
+          "image"
+        ],
+        "positioning": "月之暗面 3T 级开源旗舰，1M 上下文与三档思考，适合代码、3D 创作与长程 Agent。",
+        "maxTokensCeiling": 1048576
+      },
+      {
+        "id": "deepseek-v4-1-flash",
+        "name": "DeepSeek V4.1 Flash",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "adaptive",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "contextWindow": 1048576,
+        "maxTokens": 393216,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "aliases": [
+          "deepseek-v4-1-flash-261017",
+          "deepseek-v4.1-flash"
+        ],
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "positioning": "DeepSeek 新架构轻量旗舰，552B MoE，原生视觉与自适应思考，适合高性价比编程。",
+        "maxReasoningTokenLength": 131072
+      },
+      {
+        "id": "deepseek-v4-1-flash-economy",
+        "name": "DeepSeek V4.1 Flash Economy",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "adaptive",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "contextWindow": 1048576,
+        "maxTokens": 393216,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "aliases": [
+          "deepseek-v4-1-flash-economy-261017",
+          "deepseek-v4.1-flash-economy"
+        ],
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "positioning": "与 V4.1 Flash 同权重、价格更低、速度略慢，适合注重成本且不急用的场景。",
+        "maxReasoningTokenLength": 131072
+      },
+      {
+        "id": "kimi-k2-8-preview",
+        "name": "Kimi K2.8 Preview",
+        "defaultReasoning": null,
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": null,
+        "capabilityStatus": "partial",
+        "capabilityNote": "已确认三档思考；套餐默认档位与关闭控制未单独声明。",
+        "contextWindow": 1048576,
+        "maxTokens": 131072,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "aliases": [
+          "kimi-k2.8-preview",
+          "kimi-k2-8-260901"
+        ],
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "positioning": "接近 K3 综合性能、思考效率更高，适合代码补全与常规开发任务。",
+        "maxTokensCeiling": 1048576
+      },
+      {
+        "id": "glm-5-3-flash",
+        "name": "GLM 5.3 Flash",
+        "defaultReasoning": "max",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": false,
+        "capabilityStatus": "documented",
+        "contextWindow": 1048576,
+        "maxTokens": 131072,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "aliases": [
+          "glm-5-3-flash-260828",
+          "glm-5.3-flash",
+          "glm-5-3-flash-260901"
+        ],
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "positioning": "智谱首个原生多模态模型，以极致低成本实现超越 GLM-5.2 的智能，支持图片输入。"
+      },
+      {
+        "id": "glm-5.3",
+        "name": "GLM 5.3",
+        "defaultReasoning": null,
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": false,
+        "capabilityStatus": "partial",
+        "capabilityNote": "三档与常驻思考已确认；原厂默认 max，火山套餐未单列默认档位。",
+        "maxTokens": 131072,
+        "input": [
+          "text"
+        ],
+        "reasoningEfforts": {
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "aliases": [
+          "glm-5-3-260801",
+          "glm-latest"
+        ],
+        "contextWindow": 1048576,
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "positioning": "智谱最新旗舰，复杂软件工程与 Agent 能力突出，1M 上下文，可生产级代码交付。"
+      },
+      {
+        "id": "glm-5-4-261123",
+        "name": "GLM 5.4",
+        "defaultReasoning": null,
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": false,
+        "capabilityStatus": "partial",
+        "capabilityNote": "上下文、输出与多模态取所选账号 Plan 清单的注册值；三档按智谱 GLM-5.2 及以上 reasoning_effort 声明与 GLM 5.3 系列档位推导，GLM-5.4 专页与火山深度思考表未单列；未获关闭入口声明，不提供关闭。",
+        "maxTokens": 131072,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "aliases": [
+          "glm-5.4"
+        ],
+        "contextWindow": 1048576,
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "positioning": "智谱首款 Loop Transformer 旗舰，新增视觉理解与更强的泛 Coding 能力，1M 上下文。"
+      },
+      {
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "id": "deepseek-v4-pro",
+        "name": "DeepSeek V4 Pro",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "aliases": [
+          "deepseek-v4-pro-ga-260813",
+          "deepseek-v4-pro-ga-260801"
+        ],
+        "contextWindow": 1048576,
+        "maxTokens": 393216,
+        "input": [
+          "text"
+        ],
+        "positioning": "DeepSeek 旗舰推理款，Agent 能力大幅增强，适合复杂多步工具调用与生产环境。",
+        "maxReasoningTokenLength": 131072
+      },
+      {
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "id": "deepseek-v4-flash",
+        "name": "DeepSeek V4 Flash",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "aliases": [
+          "deepseek-v4-flash-ga-260731",
+          "deepseek-v4-flash-260801"
+        ],
+        "contextWindow": 1048576,
+        "maxTokens": 393216,
+        "input": [
+          "text"
+        ],
+        "positioning": "更快捷经济的 DeepSeek 通用款，适合常规推理与高频调用。",
+        "maxReasoningTokenLength": 131072
+      },
+      {
+        "reasoningEfforts": false,
+        "compat": {
+          "forceAdaptiveThinking": false
+        },
+        "id": "kimi-k2.7-code",
+        "name": "Kimi K2.7 Code",
+        "defaultReasoning": null,
+        "messagesThinkingMode": "server-default",
+        "canDisableThinking": null,
+        "capabilityStatus": "partial",
+        "capabilityNote": "思考能力已确认，未列可调档位、默认档位与关闭控制。官方套餐概览标注该模型即将下线。",
+        "aliases": [
+          "kimi-k2-7-code-260601"
+        ],
+        "contextWindow": 262144,
+        "maxTokens": 32768,
+        "input": [
+          "text",
+          "image"
+        ],
+        "positioning": "轻量编程专用款，256K/32K 容量，即将下线，适合存量任务过渡。"
+      }
+    ],
+    "prefixModels": [
+      {
+        "id": "deepseek-v4.1-flash-1214",
+        "name": "DeepSeek V4.1 Flash 1214",
+        "defaultReasoning": "high",
+        "messagesThinkingMode": "adaptive",
+        "canDisableThinking": true,
+        "capabilityStatus": "documented",
+        "contextWindow": 1048576,
+        "maxTokens": 393216,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "off": null,
+          "low": "low",
+          "high": "high",
+          "max": "max"
+        },
+        "aliases": [
+          "deepseek-v4-1-flash-261214"
+        ],
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "positioning": "1214 版，强化长程 Agent 任务。",
+        "maxReasoningTokenLength": 131072
+      },
+      {
+        "id": "minimax-m4",
+        "name": "MiniMax M4",
+        "defaultReasoning": null,
+        "messagesThinkingMode": "enabled",
+        "canDisableThinking": false,
+        "capabilityStatus": "partial",
+        "capabilityNote": "Coding Plan 尚未上架该模型（2026-12-09 真实清单）；参数按 Agent Plan 注册值与 MiniMax 官方目录预先固化，经声明前缀 minimax-m4- 匹配未来精确版本，上架后应以真实清单注册值复核。思考 forced_on 常驻，low/medium/high/xhigh/max 五档，默认继承服务端；不提供关闭。",
+        "contextWindow": 1048576,
+        "maxTokens": 262144,
+        "input": [
+          "text",
+          "image"
+        ],
+        "reasoningEfforts": {
+          "low": "low",
+          "medium": "medium",
+          "high": "high",
+          "xhigh": "xhigh",
+          "max": "max"
+        },
+        "compat": {
+          "forceAdaptiveThinking": true
+        },
+        "idPrefixes": [
+          "minimax-m4"
+        ],
+        "positioning": "MiniMax 2.74T 总参数原生多模态开源旗舰，1M 上下文，长程编码能力全面进阶。"
+      }
+    ]
+  }
+}
